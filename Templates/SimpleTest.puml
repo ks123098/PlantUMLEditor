@@ -1,0 +1,48 @@
+@startuml
+
+' ZORUNLU - İkinci görseldeki gibi mavi kutucuklar
+skinparam monochrome false
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    HeaderBackgroundColor #64B5F6
+    FontColor black
+    FontSize 11
+    FontStyle bold
+    AttributeFontColor black
+    AttributeFontSize 10
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+' Basit test
+class Person {
+    - id: int
+    - name: string
+    - email: string
+    __
+    + GetInfo(): string
+}
+
+class Company {
+    - companyId: int
+    - companyName: string
+    __
+    + AddEmployee(): void
+}
+
+Person "1..*" -- "1" Company : works for
+
+note right of Person
+  Bu mavi kutucuk
+  ikinci görseldeki gibi!
+end note
+
+@enduml

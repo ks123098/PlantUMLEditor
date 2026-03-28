@@ -1,0 +1,138 @@
+@startuml
+!pragma charset UTF-8
+left to right direction
+
+' =========================
+' GENERAL
+' =========================
+skinparam style strictuml
+skinparam shadowing true
+skinparam dpi 120
+skinparam backgroundColor White
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+
+' =========================
+' SYSTEM BOUNDARY
+' =========================
+skinparam rectangle {
+  BackgroundColor #DDF3FA
+  BorderColor Black
+  FontName "DejaVu Sans"
+  FontSize 13
+  FontStyle bold
+}
+
+' =========================
+' ACTORS
+' =========================
+skinparam actor {
+  FontName "DejaVu Sans"
+  FontSize 11
+  FontColor Black
+  BorderColor Black
+  BackgroundColor White
+}
+
+skinparam actorStyle stickman
+
+' =========================
+' USE CASES
+' =========================
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+
+  FontName "DejaVu Sans"
+  FontSize 11
+  FontColor Black
+}
+
+' =========================
+' INCLUDE / EXTEND
+' =========================
+skinparam ArrowFontName "DejaVu Sans"
+skinparam ArrowFontSize 10
+skinparam ArrowFontColor Black
+skinparam ArrowThickness 1.2
+
+' =========================
+' RELATIONSHIP STYLE
+' =========================
+skinparam linetype ortho
+
+' =========================
+' NOTES (if ever needed)
+' =========================
+skinparam note {
+  BackgroundColor #FFFFCC
+  BorderColor Black
+  FontName "DejaVu Sans"
+  FontSize 11
+}
+
+' =========================
+' USE CASE DIAGRAM - Robot Management System
+' =========================
+
+title Robot Management System (RMS)
+
+' =========================
+' ACTORS (LEFT) - Sol aktörleri ÖNCE tanımla
+' =========================
+actor "Filo Operatörü" as FleetOperator
+actor "Operasyon\nSüpervizörü" as OpsSupervisor
+actor "Simülasyon\nMühendisi" as SimEngineer
+actor "Simüle\nRobot" as SimRobot
+
+' =========================
+' SYSTEM BOUNDARY (CENTER)
+' =========================
+rectangle "Robot Management System (RMS)" {
+  usecase "Monitor\nFleet Status" as UC_MonitorFleet
+  usecase "Maintain Users\nand Roles" as UC_UsersRoles
+  usecase "Dispatch\nMission Manually" as UC_DispatchManual
+  usecase "Process External\nMission Request" as UC_ProcessExternal
+  usecase "Handle\nAlarms" as UC_HandleAlarms
+  usecase "Maintain Maps\nand Versions" as UC_Maps
+  usecase "Configure Areas\nand Zones" as UC_Areas
+  usecase "Run Simulation\nScenario" as UC_Simulation
+  usecase "Report Robot\nState" as UC_ReportState
+}
+
+' =========================
+' ACTORS (RIGHT) - Sağ aktörleri EN SON tanımla
+' =========================
+actor "Sistem\nYöneticisi" as SystemAdmin
+actor "Dış Sistem\n(WMS / MES / ERP)" as ExternalSystem
+actor "Robot" as Robot
+
+' =========================
+' RELATIONSHIPS – LEFT SIDE (-->)
+' =========================
+FleetOperator --> UC_MonitorFleet
+FleetOperator --> UC_DispatchManual
+FleetOperator --> UC_HandleAlarms
+
+OpsSupervisor --> UC_MonitorFleet
+OpsSupervisor --> UC_Maps
+OpsSupervisor --> UC_Areas
+OpsSupervisor --> UC_HandleAlarms
+
+SimEngineer --> UC_Simulation
+SimEngineer --> UC_Maps
+
+SimRobot --> UC_Simulation
+
+' =========================
+' RELATIONSHIPS – RIGHT SIDE (<--)
+' =========================
+UC_UsersRoles <-- SystemAdmin
+UC_MonitorFleet <-- SystemAdmin
+
+UC_ProcessExternal <-- ExternalSystem
+
+UC_ReportState <-- Robot
+
+@enduml

@@ -1,0 +1,113 @@
+@startuml
+title E-Commerce System Use Cases
+
+' Use case styling
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam usecase {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    FontColor black
+    FontSize 10
+}
+
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+}
+
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor #424242
+    BorderThickness 2
+    FontColor black
+    FontStyle bold
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+left to right direction
+
+' Aktörler
+actor Customer
+actor "Guest User" as Guest
+actor Administrator
+actor "Payment Gateway" as Payment
+
+' Sistem sınırı
+rectangle "E-Commerce System" {
+    ' Müşteri use case'leri
+    usecase "Browse Products" as UC1
+    usecase "Search Products" as UC2
+    usecase "Add to Cart" as UC3
+    usecase "Checkout" as UC4
+    usecase "Make Payment" as UC5
+    usecase "Track Order" as UC6
+    usecase "Write Review" as UC7
+    usecase "Manage Profile" as UC8
+    
+    ' Admin use case'leri
+    usecase "Manage Products" as UC9
+    usecase "Manage Orders" as UC10
+    usecase "View Reports" as UC11
+    usecase "Manage Users" as UC12
+    
+    ' Sistem use case'leri
+    usecase "Process Payment" as UC13
+    usecase "Send Notification" as UC14
+    usecase "Validate Stock" as UC15
+}
+
+' İlişkiler - Customer
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC6
+Customer --> UC7
+Customer --> UC8
+
+' İlişkiler - Guest
+Guest --> UC1
+Guest --> UC2
+
+' İlişkiler - Administrator
+Administrator --> UC9
+Administrator --> UC10
+Administrator --> UC11
+Administrator --> UC12
+
+' Include ilişkileri
+UC4 ..> UC5 : <<include>>
+UC5 ..> UC13 : <<include>>
+UC4 ..> UC15 : <<include>>
+
+' Extend ilişkileri
+UC6 ..> UC14 : <<extend>>
+UC4 ..> UC14 : <<extend>>
+
+' External system
+Payment --> UC13
+
+' Kalıtım
+Customer --|> Guest
+
+' Notlar
+note right of UC4
+    Checkout işlemi stok kontrolü
+    ve ödeme işlemlerini içerir.
+end note
+
+note bottom of UC13
+    Ödeme işlemi harici
+    payment gateway üzerinden
+    gerçekleştirilir.
+end note
+
+@enduml

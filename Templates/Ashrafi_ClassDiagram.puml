@@ -1,0 +1,149 @@
+@startuml
+!pragma charset UTF-8
+
+' =========================
+' GENERAL STYLE
+' =========================
+skinparam style strictuml
+skinparam shadowing true
+skinparam classAttributeIconSize 0
+skinparam dpi 120
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+
+' =========================
+' CLASS STYLE
+' =========================
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+
+  FontName "DejaVu Sans"
+  FontSize 11
+  FontColor Black
+
+  AttributeFontName "DejaVu Sans"
+  AttributeFontSize 10
+  AttributeFontColor Black
+
+  StereotypeFontSize 10
+}
+
+' =========================
+' CLASS HEADER (TITLE AREA)
+' =========================
+skinparam classHeader {
+  BackgroundColor #BFE9F9
+  FontColor Black
+  FontStyle bold
+}
+
+' =========================
+' RELATIONSHIPS
+' =========================
+skinparam linetype ortho
+skinparam ArrowThickness 1.2
+
+' =========================
+' PACKAGE / GROUP (if used)
+' =========================
+skinparam package {
+  BackgroundColor White
+  BorderColor Black
+  FontStyle bold
+}
+
+' =========================
+' NOTES (if used)
+' =========================
+skinparam note {
+  BackgroundColor #FFFFCC
+  BorderColor Black
+  FontName "DejaVu Sans"
+  FontSize 10
+}
+
+' =========================
+' VISIBILITY SYMBOLS
+' =========================
+skinparam visibilityIconSize 0
+
+' =========================
+' CLASS DIAGRAM - EXAMPLE
+' =========================
+
+class Person {
+    - id: string
+    - name: string
+    - age: int
+    - email: string
+    __
+    + Person(name: string, age: int)
+    + GetFullInfo(): string
+    + UpdateEmail(email: string): void
+}
+
+abstract class Employee {
+    - employeeId: string
+    - department: string
+    - salary: double
+    - hireDate: DateTime
+    __
+    + {abstract} CalculateSalary(): double
+    + {abstract} GetBenefits(): List<string>
+    + Promote(): void
+}
+
+class Manager {
+    - teamSize: int
+    - bonus: double
+    __
+    + CalculateSalary(): double
+    + GetBenefits(): List<string>
+    + AssignTask(task: Task): void
+}
+
+class Developer {
+    - programmingLanguages: List<string>
+    - projects: List<Project>
+    __
+    + CalculateSalary(): double
+    + GetBenefits(): List<string>
+    + WriteCode(): void
+}
+
+interface IPayable {
+    + ProcessPayment(amount: double): void
+    + GetPaymentHistory(): List<Payment>
+}
+
+class Department {
+    - departmentId: string
+    - name: string
+    - budget: double
+    __
+    + AddEmployee(employee: Employee): void
+    + RemoveEmployee(employeeId: string): void
+    + GetEmployeeCount(): int
+}
+
+' İlişkiler
+Person <|-- Employee
+Employee <|-- Manager
+Employee <|-- Developer
+Employee ..|> IPayable
+Department "1" *-- "many" Employee : contains
+
+' Notlar
+note right of Manager
+    Manager sınıfı takım yönetiminden
+    sorumludur ve bonus alır.
+end note
+
+note left of Developer
+    Developer sınıfı kod geliştirme
+    ve proje yönetiminden sorumludur.
+end note
+
+@enduml

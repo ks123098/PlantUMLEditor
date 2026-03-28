@@ -1,0 +1,89 @@
+@startuml
+title Order Processing Activity Diagram
+
+' Activity diagram styling
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam activity {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    FontColor black
+    FontSize 10
+    DiamondBackgroundColor #FFF9C4
+    DiamondBorderColor #FBC02D
+    DiamondFontColor black
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+start
+
+:Receive Order;
+
+:Validate Order Data;
+
+if (Data Valid?) then (yes)
+    :Check Inventory;
+    
+    if (Items Available?) then (yes)
+        :Reserve Items;
+        :Calculate Total;
+        
+        fork
+            :Process Payment;
+            if (Payment Successful?) then (yes)
+                :Confirm Payment;
+            else (no)
+                :Cancel Reservation;
+                :Send Payment Failed Email;
+                stop
+            endif
+        fork again
+            :Update Inventory;
+        fork again
+            :Generate Invoice;
+        end fork
+        
+        :Create Shipment;
+        :Assign to Courier;
+        
+        fork
+            :Send Confirmation Email;
+        fork again
+            :Send SMS Notification;
+        end fork
+        
+        :Update Order Status to "Shipped";
+        
+        repeat
+            :Track Shipment;
+            :Update Tracking Info;
+        repeat while (Delivered?) is (no)
+        ->yes;
+        
+        :Mark as Delivered;
+        :Send Delivery Confirmation;
+        
+        :Request Review;
+        
+    else (no)
+        :Send Out of Stock Email;
+        :Add to Waitlist;
+        stop
+    endif
+    
+else (no)
+    :Send Validation Error;
+    stop
+endif
+
+:Close Order;
+
+stop
+
+@enduml

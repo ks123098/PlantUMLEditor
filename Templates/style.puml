@@ -1,0 +1,49 @@
+@startuml
+
+' İkinci görseldeki stil - MÜKEMMELLEŞTİRİLMİŞ
+skinparam monochrome false
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+
+' Class box styling - Mavi başlıklı
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    HeaderBackgroundColor #64B5F6
+    FontColor black
+    FontSize 12
+    FontStyle bold
+    AttributeFontColor black
+    AttributeFontSize 10
+    StereotypeFontSize 0
+}
+
+' Arrow ve relationship styling
+skinparam arrow {
+    Color #424242
+    Thickness 2
+    FontColor black
+    FontSize 10
+}
+
+' Note styling
+skinparam note {
+    BackgroundColor #FFF9C4
+    BorderColor #FBC02D
+    BorderThickness 1
+    FontColor black
+}
+
+' Package styling  
+skinparam package {
+    BackgroundColor white
+    BorderColor #757575
+    BorderThickness 2
+    FontColor black
+    FontStyle bold
+}
+
+@enduml

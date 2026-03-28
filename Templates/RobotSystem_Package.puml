@@ -1,0 +1,96 @@
+@startuml
+skinparam actorStyle awesome
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam usecase {
+  BorderColor #424242
+  BackgroundColor white
+  BorderThickness 2
+  FontColor black
+  FontSize 10
+}
+
+skinparam actor {
+  BackgroundColor #E3F2FD
+  BorderColor #2196F3
+  BorderThickness 2
+  FontColor black
+}
+
+skinparam rectangle {
+  BorderColor #424242
+  BorderThickness 2
+  BackgroundColor white
+}
+
+title Robot Management System (RMS)
+
+' =========================
+' LEFT COLUMN - Sol aktörler
+' =========================
+package "LEFT SIDE" <<Cloud>> {
+  actor "Filo\nOperatörü" as FleetOperator #LightBlue
+  actor "Operasyon\nSüpervizörü" as OpsSupervisor #LightBlue
+  actor "Simülasyon\nMühendisi" as SimEngineer #LightBlue
+  actor "Simüle\nRobot" as SimRobot #LightBlue
+}
+
+' =========================
+' CENTER - Sistem
+' =========================
+rectangle "Robot Management System (RMS)" as RMS {
+  (Dispatch\nMission Manually) as UC1
+  (Handle\nAlarms) as UC2
+  (Monitor\nFleet Status) as UC3
+  (Configure Areas\nand Zones) as UC4
+  (Maintain Maps\nand Versions) as UC5
+  (Maintain Users\nand Roles) as UC6
+  (Run Simulation\nScenario) as UC7
+  (Process External\nMission Request) as UC8
+  (Report Robot\nState) as UC9
+}
+
+' =========================
+' RIGHT COLUMN - Sağ aktörler
+' =========================
+package "RIGHT SIDE" <<Cloud>> {
+  actor "Sistem\nYöneticisi" as SystemAdmin #LightGreen
+  actor "Dış Sistem\n(WMS/MES/ERP)" as ExternalSystem #LightGreen
+  actor "Robot" as Robot #LightGreen
+}
+
+' =========================
+' Layout - SOLDAN SAĞA zorla
+' =========================
+FleetOperator -[hidden]right-> RMS
+RMS -[hidden]right-> SystemAdmin
+
+' =========================
+' RELATIONSHIPS – LEFT SIDE
+' =========================
+FleetOperator --> UC3
+FleetOperator --> UC1
+FleetOperator --> UC2
+
+OpsSupervisor --> UC3
+OpsSupervisor --> UC5
+OpsSupervisor --> UC4
+OpsSupervisor --> UC2
+
+SimEngineer --> UC7
+SimEngineer --> UC5
+
+SimRobot --> UC7
+
+' =========================
+' RELATIONSHIPS – RIGHT SIDE
+' =========================
+SystemAdmin --> UC6
+SystemAdmin --> UC3
+
+ExternalSystem --> UC8
+
+Robot --> UC9
+
+@enduml

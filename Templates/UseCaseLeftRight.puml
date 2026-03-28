@@ -1,0 +1,100 @@
+@startuml
+
+' ZORUNLU STİL AYARLARI
+skinparam monochrome false
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    HeaderBackgroundColor #64B5F6
+    FontColor black
+    FontSize 11
+    FontStyle bold
+    AttributeFontColor black
+    AttributeFontSize 10
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+' ========================
+' LEFT SIDE - Sol taraf
+' ========================
+
+class FleetOperator {
+}
+
+class OpsSupervisor {
+}
+
+class SimEngineer {
+}
+
+class SimRobot {
+}
+
+' ========================
+' CENTER - Merkez
+' ========================
+
+class Robot {
+}
+
+' ========================
+' RIGHT SIDE - Sağ taraf
+' ========================
+
+class SystemAdmin {
+}
+
+class ExternalSystem {
+}
+
+' İlişkiler - LEFT SIDE
+FleetOperator --> UC_MonitorFleet
+FleetOperator --> UC_DispatchManual
+FleetOperator --> UC_HandleAlarms
+
+OpsSupervisor --> UC_MonitorFleet
+OpsSupervisor --> UC_Maps
+OpsSupervisor --> UC_Areas
+OpsSupervisor --> UC_HandleAlarms
+
+SimEngineer --> UC_Simulation
+SimEngineer --> UC_Maps
+
+SimRobot --> UC_Simulation
+
+' İlişkiler - RIGHT SIDE
+SystemAdmin --> UC_UsersRoles
+SystemAdmin --> UC_MonitorFleet
+
+ExternalSystem --> UC_ProcessExternal
+
+Robot --> UC_ReportState
+
+' Use Case'ler (merkezde)
+usecase UC_MonitorFleet as "Monitor Fleet"
+usecase UC_DispatchManual as "Dispatch Mission Manually"
+usecase UC_HandleAlarms as "Handle Alarms"
+usecase UC_Maps as "Maintain Maps and Versions"
+usecase UC_Areas as "Configure Areas and Zones"
+usecase UC_Simulation as "Run Simulation Scenario"
+usecase UC_UsersRoles as "Maintain Users and Roles"
+usecase UC_ProcessExternal as "Process External Mission Request"
+usecase UC_ReportState as "Report Robot State"
+
+' Layout yönetimi - SOLDAN SAĞA
+FleetOperator -[hidden]right- UC_MonitorFleet
+UC_MonitorFleet -[hidden]right- SystemAdmin
+
+OpsSupervisor -[hidden]right- UC_Maps
+UC_Maps -[hidden]right- ExternalSystem
+
+@enduml

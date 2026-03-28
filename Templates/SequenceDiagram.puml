@@ -1,0 +1,76 @@
+@startuml
+title User Authentication Sequence
+
+' Sequence diagram styling
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam participant {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    FontColor black
+    FontSize 11
+    FontStyle bold
+}
+
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+}
+
+skinparam sequence {
+    ArrowColor #424242
+    ArrowThickness 2
+    LifeLineBorderColor #2196F3
+    LifeLineBackgroundColor #E3F2FD
+}
+
+actor User
+participant "Web Browser" as Browser
+participant "Auth Service" as Auth
+participant "Database" as DB
+participant "Email Service" as Email
+
+User -> Browser: Enter credentials
+activate Browser
+
+Browser -> Auth: POST /login
+activate Auth
+
+Auth -> DB: Query user
+activate DB
+DB --> Auth: User data
+deactivate DB
+
+alt Successful Authentication
+    Auth -> Auth: Validate password
+    Auth -> Auth: Generate token
+    
+    Auth -> DB: Save session
+    activate DB
+    DB --> Auth: Session saved
+    deactivate DB
+    
+    Auth --> Browser: Return token
+    Browser --> User: Login successful
+    
+else Invalid Credentials
+    Auth --> Browser: Error: Invalid credentials
+    Browser --> User: Show error message
+    
+else Account Locked
+    Auth -> Email: Send unlock notification
+    activate Email
+    Email --> Auth: Email sent
+    deactivate Email
+    
+    Auth --> Browser: Error: Account locked
+    Browser --> User: Check your email
+end
+
+deactivate Auth
+deactivate Browser
+
+@enduml

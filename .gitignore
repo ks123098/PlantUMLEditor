@@ -1,0 +1,35 @@
+# .NET Runtime DLLs (self-contained deployment - exclude bulk runtime)
+*.dll
+*.pdb
+
+# But keep the app's own DLL
+!PlantUMLEditor.dll
+
+# Executables (too large for GitHub, use Releases instead)
+# PlantUMLEditor.exe  <-- commented out so it IS tracked
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+*.user
+
+# Claude Code internal
+.claude/
+
+# Localization satellite assemblies (runtime DLLs in language folders)
+cs/
+de/
+es/
+fr/
+it/
+ja/
+ko/
+pl/
+pt-BR/
+ru/
+tr/
+zh-Hans/
+zh-Hant/

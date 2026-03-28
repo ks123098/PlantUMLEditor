@@ -1,0 +1,73 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam usecase {
+  BorderColor #424242
+  BackgroundColor white
+  BorderThickness 2
+  FontColor black
+}
+
+skinparam actor {
+  BackgroundColor #E3F2FD
+  BorderColor #2196F3
+  BorderThickness 2
+}
+
+skinparam rectangle {
+  BorderColor #424242
+  BorderThickness 2
+}
+
+title Robot Management System (RMS)
+
+' Sol aktörleri ÖNCE tanımla
+actor "Filo Operatörü" as FleetOperator
+actor "Operasyon Süpervizörü" as OpsSupervisor  
+actor "Simülasyon Mühendisi" as SimEngineer
+actor "Simüle Robot" as SimRobot
+
+' Sonra sistem
+rectangle "Robot Management System (RMS)" {
+  usecase "Dispatch Mission\nManually" as UC1
+  usecase "Handle Alarms" as UC2
+  usecase "Monitor Fleet\nStatus" as UC3
+  usecase "Configure Areas\nand Zones" as UC4
+  usecase "Maintain Maps\nand Versions" as UC5
+  usecase "Maintain Users\nand Roles" as UC6
+  usecase "Run Simulation\nScenario" as UC7
+  usecase "Process External\nMission Request" as UC8
+  usecase "Report Robot\nState" as UC9
+}
+
+' En son sağ aktörler
+actor "Sistem Yöneticisi" as SystemAdmin
+actor "Dış Sistem\n(WMS/MES/ERP)" as ExternalSystem
+actor "Robot" as Robot
+
+' İlişkiler - SOL taraf (-->)
+FleetOperator --> UC3
+FleetOperator --> UC1
+FleetOperator --> UC2
+
+OpsSupervisor --> UC3
+OpsSupervisor --> UC5
+OpsSupervisor --> UC4
+OpsSupervisor --> UC2
+
+SimEngineer --> UC7
+SimEngineer --> UC5
+
+SimRobot --> UC7
+
+' İlişkiler - SAĞ taraf (<--)
+UC6 <-- SystemAdmin
+UC3 <-- SystemAdmin
+
+UC8 <-- ExternalSystem
+
+UC9 <-- Robot
+
+@enduml

@@ -1,0 +1,200 @@
+@startuml
+' İkinci görseldeki Patient örneği - TAM STİL
+
+' ZORUNLU STİL AYARLARI
+skinparam monochrome false
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    HeaderBackgroundColor #64B5F6
+    FontColor black
+    FontSize 11
+    FontStyle bold
+    AttributeFontColor black
+    AttributeFontSize 10
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+    FontColor black
+    FontSize 9
+}
+
+skinparam note {
+    BackgroundColor #FFF9C4
+    BorderColor #FBC02D
+    BorderThickness 1
+    FontColor black
+}
+
+' Ana sınıflar
+class Patient {
+    - patientID: string
+    - lastName: string
+    - firstName: string
+    - midInit: string
+    - sex: string
+    - birthDate: DateTime
+    - age: int
+    - placeOfBirth: string
+    - nationality: string
+    - addresses: List<Address>
+    - phones: List<Phone>
+    - insurancePolicy: InsurancePolicy
+    - creditCard: CreditCard
+    - medicalHistory: string
+    - validCardID: string
+    __
+    + GetAppointments(): List<Appointment>
+    + GetPatientBilling(): List<PatientBilling>
+    + GetNextOfKin(): NextOfKin
+}
+
+class Country {
+    - countryID: string
+    - countryName: string
+}
+
+class Address {
+    - patientID: string
+    - addressType: string
+    - careOf: string
+    - building: string
+    - street: string
+    - unit: string
+    - city: string
+    - state: string
+    - postalCode: string
+    - country: string
+}
+
+class Phone {
+    - patientID: string
+    - phone: string
+    - note: string
+}
+
+class NextOfKin {
+    - patientID: string
+    - name: string
+    - relationship: string
+    - phone: string
+    - building: string
+    - street: string
+    - unit: string
+    - city: string
+    - state: string
+    - postalCode: string
+    - country: string
+    - note: string
+}
+
+class HospitalCard {
+    - patientID: string
+    - cardID: string
+    - validUntil: DateTime
+    - status: string
+    __
+    + Cancel(): void
+    + Print(): void
+}
+
+class InsurancePolicy {
+    - patientID: string
+    - providerID: string
+    - planID: string
+    - groupID: string
+    __
+    + Verify(): bool
+}
+
+class CreditCard {
+    - patientID: string
+    - type: string
+    - bank: string
+    - number: string
+    - nameOnCard: string
+    - expirationDate: DateTime
+    __
+    + Verify(): bool
+}
+
+class Appointment {
+    - patientID: string
+    - date: DateTime
+    - time: TimeSpan
+    - medicalService: string
+    - medicalFacility: string
+    - medicalStaff: string
+    - referralSource: string
+    - madeBy: string
+    - madeOn: DateTime
+    - complete: bool
+    - canceled: bool
+    - note: string
+    __
+    + Cancel(): void
+}
+
+class Treatment {
+    - patientID: string
+    - serviceCode: string
+    - treatmentID: string
+    - medicalStaff: string
+    - facility: string
+    - summary: string
+    - dateTime: DateTime
+    __
+    + GetTotalCost(): decimal
+}
+
+class MedicalService {
+    - serviceCode: string
+    - description: string
+    - standardPrice: decimal
+}
+
+class PatientBilling {
+    - patientID: string
+    - treatmentID: string
+    - date: DateTime
+    - amount: decimal
+    - status: string
+    __
+    + Cancel(): void
+}
+
+' İlişkiler
+Patient "1" -- "0..*" Address : "receives mail at ▶"
+Patient "1" -- "0..*" Phone : "is reached at ▶"
+Patient "1" -- "0..1" NextOfKin : "is related to ▶"
+Patient "1" -- "0..1" HospitalCard : "has ▶"
+Patient "1" -- "0..1" InsurancePolicy : "is covered by ▶"
+Patient "1" -- "0..1" CreditCard : "pays by ▶"
+Patient "1" -- "0..*" Appointment : "must make ▶"
+Patient "1" -- "0..*" Treatment : "receives ▶"
+
+Country "1" -- "1..*" Address : "belongs to ◀"
+
+Appointment "1" -- "1" MedicalService : "is for ▶"
+Treatment "1" -- "0..*" PatientBilling : "produces ▶"
+Treatment "0..*" -- "1" MedicalService : "performs ◀"
+
+note right of Patient
+  Constraint:
+  Patient may have many cards,
+  but only ONE valid at a time
+end note
+
+note bottom of Treatment
+  is responsible for
+end note
+
+@enduml

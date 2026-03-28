@@ -1,0 +1,120 @@
+@startuml
+
+' ZORUNLU STİL AYARLARI
+skinparam monochrome false
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+    HeaderBackgroundColor #64B5F6
+    FontColor black
+    FontSize 11
+    FontStyle bold
+    AttributeFontColor black
+    AttributeFontSize 10
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+' Layout direction - LEFT TO RIGHT
+left to right direction
+
+' ========================
+' RELATIONSHIPS - LEFT SIDE
+' ========================
+
+together {
+    class FleetOperator {
+    }
+    
+    class OpsSupervisor {
+    }
+    
+    class SimEngineer {
+    }
+    
+    class SimRobot {
+    }
+}
+
+' ========================
+' RELATIONSHIPS - RIGHT SIDE
+' ========================
+
+together {
+    class SystemAdmin {
+    }
+    
+    class ExternalSystem {
+    }
+    
+    class Robot {
+    }
+}
+
+' İlişkiler
+FleetOperator "1" --> "1" UC_MonitorFleet : uses
+FleetOperator "1" --> "1" UC_DispatchManual : uses
+FleetOperator "1" --> "1" UC_HandleAlarms : uses
+
+OpsSupervisor "1" --> "1" UC_MonitorFleet : uses
+OpsSupervisor "1" --> "1" UC_Maps : uses
+OpsSupervisor "1" --> "1" UC_Areas : uses
+OpsSupervisor "1" --> "1" UC_HandleAlarms : uses
+
+SimEngineer "1" --> "1" UC_Simulation : uses
+SimEngineer "1" --> "1" UC_Maps : uses
+
+SimRobot "1" --> "1" UC_Simulation : uses
+
+SystemAdmin "1" <-- "1" UC_UsersRoles : managed by
+SystemAdmin "1" <-- "1" UC_MonitorFleet : accessed by
+
+ExternalSystem "1" <-- "1" UC_ProcessExternal : processes
+
+Robot "1" <-- "1" UC_ReportState : reports to
+
+' Merkezdeki sınıflar
+class UC_MonitorFleet {
+    + monitorFleet(): void
+}
+
+class UC_DispatchManual {
+    + dispatchManually(): void
+}
+
+class UC_HandleAlarms {
+    + handleAlarms(): void
+}
+
+class UC_Maps {
+    + maintainMaps(): void
+}
+
+class UC_Areas {
+    + configureAreas(): void
+}
+
+class UC_Simulation {
+    + runSimulation(): void
+}
+
+class UC_UsersRoles {
+    + maintainUsers(): void
+}
+
+class UC_ProcessExternal {
+    + processExternal(): void
+}
+
+class UC_ReportState {
+    + reportState(): void
+}
+
+@enduml

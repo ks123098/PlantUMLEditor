@@ -1,0 +1,99 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam actorStyle stickman
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam usecase {
+  BorderColor #424242
+  BackgroundColor white
+  BorderThickness 2
+  FontColor black
+}
+
+skinparam actor {
+  BackgroundColor #E3F2FD
+  BorderColor #2196F3
+  BorderThickness 2
+}
+
+skinparam rectangle {
+  BorderColor #424242
+  BorderThickness 2
+}
+
+title Robot Management System (RMS)
+
+' =========================
+' ACTORS (LEFT) - Sol taraf
+' =========================
+actor "Filo\nOperatörü" as FleetOperator
+actor "Operasyon\nSüpervizörü" as OpsSupervisor
+actor "Simülasyon\nMühendisi" as SimEngineer
+actor "Simüle\nRobot" as SimRobot
+
+' =========================
+' SYSTEM BOUNDARY (CENTER)
+' =========================
+rectangle "Robot Management System (RMS)" {
+  usecase "Dispatch\nMission Manually" as UC_DispatchManual
+  usecase "Handle\nAlarms" as UC_HandleAlarms
+  usecase "Monitor\nFleet Status" as UC_MonitorFleet
+  usecase "Configure Areas\nand Zones" as UC_Areas
+  usecase "Maintain Maps\nand Versions" as UC_Maps
+  usecase "Maintain Users\nand Roles" as UC_UsersRoles
+  usecase "Run Simulation\nScenario" as UC_Simulation
+  usecase "Process External\nMission Request" as UC_ProcessExternal
+  usecase "Report Robot\nState" as UC_ReportState
+}
+
+' =========================
+' ACTORS (RIGHT) - Sağ taraf
+' =========================
+actor "Sistem\nYöneticisi" as SystemAdmin
+actor "Dış Sistem\n(WMS/MES/ERP)" as ExternalSystem
+actor "Robot" as Robot
+
+' =========================
+' HIDDEN LINKS - Layout kontrolü için
+' =========================
+FleetOperator -[hidden]right- UC_DispatchManual
+UC_UsersRoles -[hidden]right- SystemAdmin
+
+OpsSupervisor -[hidden]right- UC_MonitorFleet
+UC_MonitorFleet -[hidden]right- SystemAdmin
+
+SimEngineer -[hidden]right- UC_Simulation
+UC_ProcessExternal -[hidden]right- ExternalSystem
+
+SimRobot -[hidden]right- UC_Simulation
+UC_ReportState -[hidden]right- Robot
+
+' =========================
+' RELATIONSHIPS – LEFT SIDE
+' =========================
+FleetOperator --> UC_MonitorFleet
+FleetOperator --> UC_DispatchManual
+FleetOperator --> UC_HandleAlarms
+
+OpsSupervisor --> UC_MonitorFleet
+OpsSupervisor --> UC_Maps
+OpsSupervisor --> UC_Areas
+OpsSupervisor --> UC_HandleAlarms
+
+SimEngineer --> UC_Simulation
+SimEngineer --> UC_Maps
+
+SimRobot --> UC_Simulation
+
+' =========================
+' RELATIONSHIPS – RIGHT SIDE
+' =========================
+UC_UsersRoles <-- SystemAdmin
+UC_MonitorFleet <-- SystemAdmin
+
+UC_ProcessExternal <-- ExternalSystem
+
+UC_ReportState <-- Robot
+
+@enduml

@@ -1,0 +1,79 @@
+@startuml Robot Management System
+
+' ZORUNLU STİL AYARLARI
+skinparam monochrome false
+skinparam shadowing false
+
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #2196F3
+    BorderThickness 2
+}
+
+skinparam usecase {
+    BackgroundColor white
+    BorderColor #424242
+    BorderThickness 2
+    FontColor black
+}
+
+skinparam rectangle {
+    BackgroundColor white
+    BorderColor #424242
+    BorderThickness 2
+}
+
+' LEFT TO RIGHT layout
+left to right direction
+
+' ========================
+' LEFT SIDE - Aktörler (Sol)
+' ========================
+actor "Filo Operatörü" as FleetOp
+actor "Operasyon Süpervizörü" as OpsSup
+actor "Sistem Yöneticisi" as SysAdmin
+actor "Simülasyon Mühendisi" as SimEng
+actor "Simüle Robot" as SimRob
+actor "Dış Sistem\n(WMS/MES/ERP)" as ExtSys
+actor Robot
+
+' ========================
+' CENTER - Use Cases (Merkez)
+' ========================
+rectangle "Robot Management System (RMS)" {
+    usecase "Dispatch\nMission Manually" as UC1
+    usecase "Handle\nAlarms" as UC2
+    usecase "Monitor\nFleet Status" as UC3
+    usecase "Configure Areas\nand Zones" as UC4
+    usecase "Maintain Maps\nand Versions" as UC5
+    usecase "Maintain Users\nand Roles" as UC6
+    usecase "Run Simulation\nScenario" as UC7
+    usecase "Process External\nMission Request" as UC8
+    usecase "Report Robot\nState" as UC9
+}
+
+' ========================
+' İlişkiler - LEFT SIDE
+' ========================
+FleetOp --> UC1
+FleetOp --> UC2
+FleetOp --> UC3
+
+OpsSup --> UC3
+OpsSup --> UC4
+OpsSup --> UC5
+OpsSup --> UC2
+
+SysAdmin --> UC6
+SysAdmin --> UC3
+
+SimEng --> UC7
+SimEng --> UC5
+
+SimRob --> UC7
+
+ExtSys --> UC8
+
+Robot --> UC9
+
+@enduml
